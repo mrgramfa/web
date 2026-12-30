@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MR Gram | پیام‌رسان سریع، ساده و امن</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecebfb;--panel:#fff;--line:#e0ddf5;--ink:#1d1a3f;--muted:#69678c;--brand:#5b4cf0;--a1:#8f7bff;--a2:#ff8fab;--a3:#4fe0c8;--grad:linear-gradient(135deg,#5b4cf0,#b44ae0)}
+:root[data-theme=dark]{--bg:#0f0d26;--panel:#1a1738;--line:#2e2a58;--ink:#efedff;--muted:#a19dc8;--brand:#8170ff;--a1:#4a35d6;--a2:#a82f7a;--a3:#0e7d86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;line-height:1.8}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40% 40% at 10% 15%,var(--a1),transparent 70%),radial-gradient(35% 35% at 55% 100%,var(--a3),transparent 70%);opacity:.4}
+header{display:flex;align-items:center;gap:28px;padding:12px 7vw;background:var(--panel);box-shadow:0 2px 16px #5b4cf01f;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}
+.logo i{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center}
+nav{display:flex;gap:24px;margin-inline-end:auto}
+a{color:inherit;text-decoration:none}
+nav a:hover{color:var(--brand)}
+#theme{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:18px}
+main{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:48px 7vw}
+.text{text-align:center}
+h1{font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.6}
+.text p{color:var(--muted);margin:12px auto 32px;max-width:46ch}
+.btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-width:220px;padding:14px 22px;border-radius:16px;font:600 16px Vazirmatn,Tahoma,sans-serif;cursor:pointer;border:1.5px solid var(--brand);background:var(--panel);color:var(--brand);transition:.2s}
+.btn:hover,.btn.main{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 22px #7b4cf066}
+a:focus-visible,button:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+#note{min-height:30px;margin-top:14px;color:var(--brand)}
+.art{position:relative;height:540px;border-radius:40px;background:linear-gradient(130deg,#4634d9,#8a3fe0,#e0568f);overflow:hidden}
+.art::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#ffffff1a;top:-110px;left:-80px}
+.phone{position:absolute;width:232px;height:470px;border:7px solid #15122f;border-radius:36px;background:var(--p);color:var(--t);overflow:hidden;box-shadow:0 24px 50px #0005;font-size:12px}
+.light{--p:#fff;--t:#1d1a3f;--l:#efedff;left:calc(50% - 190px);top:55px;z-index:1}
+.dark{--p:#1a1738;--t:#efedff;--l:#272251;left:calc(50% - 30px);top:22px}
+.bar{padding:14px;font-weight:800;font-size:15px;text-align:center;border-bottom:1px solid var(--l)}
+.chat{display:flex;align-items:center;gap:9px;padding:11px 12px;line-height:1.5}
+.chat b{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.chat small{display:block;opacity:.65}
+.msg{margin:6px 12px;padding:6px 12px;border-radius:14px;background:var(--l);width:fit-content}
+.msg.me{background:var(--grad);color:#fff;margin-inline-start:auto}
+footer{text-align:center;padding:18px 7vw;color:var(--muted);font-size:14px}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:32px 5vw}nav{order:3;width:100%;justify-content:center}header{justify-content:space-between}}
+@media(max-width:480px){.art{height:420px}.phone{zoom:.78}.light{left:8px}.dark{left:auto;right:8px}}
+html{scroll-behavior:smooth}
+body,header,.btn,.phone,#theme,nav a{transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-3px)}
+.btn:active,#theme:active{transform:scale(.96)}
+#theme:hover{transform:rotate(20deg)}
+@media(prefers-reduced-motion:no-preference){
+header{animation:down .7s ease both}
+.text>*{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.text p{animation-delay:.1s}.btns{animation-delay:.2s}
+.art{animation:up .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.phone{animation:float 7s ease-in-out infinite}
+.dark{animation-delay:-3.5s}
+.msg,.chat{animation:up .6s ease both}
+.phone>:nth-child(2){animation-delay:.5s}.phone>:nth-child(3){animation-delay:.7s}.phone>:nth-child(4){animation-delay:.9s}.phone>:nth-child(5){animation-delay:1.1s}.phone>:nth-child(6){animation-delay:1.3s}
+}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes down{from{opacity:0;transform:translateY(-100%)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.langs{display:flex;background:var(--bg);border-radius:30px;padding:4px}
+.langs button{border:0;background:none;color:var(--muted);font:600 13px Vazirmatn,Tahoma,sans-serif;padding:6px 12px;border-radius:30px;cursor:pointer;transition:.3s}
+.langs button[aria-pressed=true]{background:var(--grad);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><i><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5zM9 10h7M9 14h4"/></svg></i><span dir="ltr">MR GRAM</span></a>
+  <nav><a href="#">صفحه اصلی</a><a href="#download">دانلود</a></nav>
+  <div class="langs" role="group" aria-label="Language"><button data-lang="fa">فارسی</button><button data-lang="en">English</button><button data-lang="ar">العربية</button></div>
+  <button id="theme" aria-label="تغییر حالت روشن و تیره">🌙</button>
+</header>
+
+<main>
+  <section class="text" id="download">
+    <h1>پیام‌رسانی سریع، ساده و امن<br>برای گفتگوهای هر روز شما</h1>
+    <p>با یک حساب کاربری، همه‌ی گفتگوها، گروه‌ها و کانال‌هایتان همیشه همراه شماست.</p>
+    <div class="btns">
+      <a class="btn main" href="https://mrgramfa.github.io/page.io" target="_blank">🌐 <span id="web">نسخه وب</span></a>
+      <a class="btn" id="android" href="#download">
+        <svg width="22" height="22" style="flex:none" viewBox="0 0 24 24" fill="currentColor"><path d="M5 10h14v8a2 2 0 0 1-2 2h-1v3h-3v-3h-2v3H8v-3H7a2 2 0 0 1-2-2zM5 9a7 7 0 0 1 14 0zM2 10h2v7H2zM20 10h2v7h-2z"/></svg>
+        <span id="alabel">دانلود نسخه اندروید</span>
+      </a>
+    </div>
+    <div id="note" role="status"></div>
+  </section>
+
+  <div class="art" aria-hidden="true" dir="ltr">
+    <div class="phone dark" dir="rtl">
+      <div class="bar">گفتگو</div>
+      <div class="msg">سلام! رسیدی؟</div>
+      <div class="msg me">آره، همین الان</div>
+      <div class="msg">عکس‌ها رو هم بفرست</div>
+      <div class="msg me">چشم 📷</div>
+    </div>
+    <div class="phone light" dir="rtl">
+      <div class="bar">MR Gram</div>
+      <div class="chat"><b>خ</b><div>خانواده<small>شام امشب یادت نره</small></div></div>
+      <div class="chat"><b>س</b><div>سارا<small>فایل رو فرستادم</small></div></div>
+      <div class="chat"><b>د</b><div>دوستان<small>جمعه کوه بریم؟</small></div></div>
+      <div class="chat"><b>ک</b><div>کانال اخبار<small>پست جدید</small></div></div>
+      <div class="chat"><b>ع</b><div>علی<small>دمت گرم 🙏</small></div></div>
+    </div>
+  </div>
+</main>
+
+<footer>© MR Gram</footer>
+
+<script>
+// لینک دانلود اندروید را بین دو کوتیشن بگذارید
+const ANDROID_URL = "";
+
+const android = document.getElementById("android");
+if (ANDROID_URL) android.href = ANDROID_URL;
+else android.onclick = e => {
+  e.preventDefault();
+  soon = true; showNote();
+};
+
+const btn = document.getElementById("theme"), root = document.documentElement;
+function setTheme(t) {
+  root.dataset.theme = t;
+  btn.textContent = t === "dark" ? "☀️" : "🌙";
+}
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+btn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+
+// ترتیب متن‌ها: فارسی، انگلیسی، عربی
+const T = [
+  ["nav a:nth-child(1)", "صفحه اصلی", "Home", "الرئيسية"],
+  ["nav a:nth-child(2)", "دانلود", "Download", "التنزيل"],
+  ["h1", "پیام‌رسانی سریع، ساده و امن<br>برای گفتگوهای هر روز شما", "Fast, simple and secure messaging<br>for your everyday chats", "مراسلة سريعة وبسيطة وآمنة<br>لمحادثاتك اليومية"],
+  [".text p", "با یک حساب کاربری، همه‌ی گفتگوها، گروه‌ها و کانال‌هایتان همیشه همراه شماست.", "With one account, all your chats, groups and channels are always with you.", "بحساب واحد تبقى كل محادثاتك ومجموعاتك وقنواتك معك دائمًا."],
+  ["#web", "نسخه وب", "Web version", "نسخة الويب"],
+  ["#alabel", "دانلود نسخه اندروید", "Download for Android", "تنزيل نسخة أندرويد"],
+  [".dark .bar", "گفتگو", "Chat", "محادثة"],
+  [".msg:nth-child(2)", "سلام! رسیدی؟", "Hi! Are you there yet?", "مرحبًا! هل وصلت؟"],
+  [".msg:nth-child(3)", "آره، همین الان", "Yes, just now", "نعم، الآن"],
+  [".msg:nth-child(4)", "عکس‌ها رو هم بفرست", "Send the photos too", "أرسل الصور أيضًا"],
+  [".msg:nth-child(5)", "چشم 📷", "Sure 📷", "حاضر 📷"]
+];
+[["خانواده","Family","العائلة","شام امشب یادت نره","Don’t forget dinner","لا تنسَ العشاء"],
+ ["سارا","Sara","سارة","فایل رو فرستادم","I sent the file","أرسلت الملف"],
+ ["دوستان","Friends","الأصدقاء","جمعه کوه بریم؟","Hike on Friday?","نذهب إلى الجبل الجمعة؟"],
+ ["کانال اخبار","News channel","قناة الأخبار","پست جدید","New post","منشور جديد"],
+ ["علی","Ali","علي","دمت گرم 🙏","Thanks a lot 🙏","شكرًا جزيلًا 🙏"]
+].forEach((c, i) => {
+  const row = `.chat:nth-child(${i + 2})`;
+  T.push([row + " b", c[0][0], c[1][0], c[2].replace("ال", "")[0]]);
+  T.push([row + " div", `${c[0]}<small>${c[3]}</small>`, `${c[1]}<small>${c[4]}</small>`, `${c[2]}<small>${c[5]}</small>`]);
+});
+
+let lang = "fa", soon = false;
+function showNote() {
+  document.getElementById("note").textContent = soon ? {fa:"نسخه اندروید به‌زودی در دسترس قرار می‌گیرد.", en:"The Android version is coming soon.", ar:"نسخة أندرويد ستتوفر قريبًا."}[lang] : "";
+}
+function setLang(l) {
+  lang = ["fa","en","ar"].includes(l) ? l : "fa";
+  const n = ["fa","en","ar"].indexOf(lang) + 1, dir = lang === "en" ? "ltr" : "rtl";
+  T.forEach(t => document.querySelector(t[0]).innerHTML = t[n]);
+  root.lang = lang; root.dir = dir;
+  document.querySelectorAll(".phone").forEach(p => p.dir = dir);
+  document.title = ["MR Gram | پیام‌رسان سریع، ساده و امن", "MR Gram | Fast, simple, secure messenger", "MR Gram | مراسلة سريعة وبسيطة وآمنة"][n - 1];
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  showNote();
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+let saved; try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(saved);
+</script>
+</body>
+</html>
